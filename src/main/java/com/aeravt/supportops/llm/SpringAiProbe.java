@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.chat.model.ChatResponse;
+import org.springframework.ai.converter.BeanOutputConverter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
@@ -20,6 +21,8 @@ public class SpringAiProbe implements CommandLineRunner {
 			@Value("classpath:prompts/ticket-classification-system.st") Resource systemPrompt) {
 
 		this.chatClient = builder.defaultSystem(systemPrompt).defaultAdvisors(new SimpleLoggerAdvisor()).build();
+		BeanOutputConverter<LlmClassification> converter = new BeanOutputConverter<>(LlmClassification.class);
+		System.out.println(converter.getFormat());
 
 	}
 
