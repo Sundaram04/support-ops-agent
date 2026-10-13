@@ -3,11 +3,13 @@ package com.aeravt.supportops.llm;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Component;
 
 @Component
+@Primary
 @Profile("!fake")
 public class SpringAiTicketClassifier implements TicketClassifier {
 

@@ -5,6 +5,19 @@ spring:
   config:
     import: optional:file:.env[.properties]
 
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/supportops
+    username: supportops
+    password: supportops
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-init-sql: "SET TIME ZONE 'Asia/Kolkata'"
+
+  jpa:
+    hibernate:
+    ddl-auto: update
+    show-sql: true
   ai:
     google:
       genai:
