@@ -1,5 +1,6 @@
 package com.aeravt.supportops.llm;
 
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 import com.aeravt.supportops.domain.Category;
@@ -7,6 +8,7 @@ import com.aeravt.supportops.domain.Priority;
 import com.aeravt.supportops.domain.Sentiment;
 
 @Component  // Spring, identify this class and automatically create and manage its object (bean).
+@Profile("fake")
 public class FakeTicketClassifier implements TicketClassifier {
 	
 	@Override  // I am implementing the method defined in the interface.
